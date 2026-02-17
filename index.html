@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スマートケア歯科クリニック | 渋谷駅徒歩3分の最新歯科医療</title>
+    <meta name="description" content="渋谷駅徒歩3分のスマートケア歯科クリニック。最新設備による精密な診断と、痛みに配慮した治療を提供します。土日診療、Web予約受付中。">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        en: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            primary: '#0891B2', // Cyan 600
+                            secondary: '#0E7490', // Cyan 700
+                            accent: '#10B981', // Emerald 500
+                            light: '#ECFEFF', // Cyan 50
+                            dark: '#164E63', // Cyan 900
+                            text: '#334155', // Slate 700
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-white text-medical-text font-sans antialiased">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 md:px-6 h-16 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <span class="text-medical-primary text-2xl"><i class="fa-solid fa-tooth"></i></span>
+                <span class="font-bold text-lg md:text-xl tracking-tighter text-medical-dark">スマートケア<span class="text-medical-primary">歯科クリニック</span></span>
+            </a>
+            
+            <nav class="hidden lg:flex gap-6 items-center font-medium text-sm">
+                <a href="#features" class="hover:text-medical-primary transition-colors">当院の特徴</a>
+                <a href="#services" class="hover:text-medical-primary transition-colors">診療メニュー</a>
+                <a href="#doctor" class="hover:text-medical-primary transition-colors">医師紹介</a>
+                <a href="#access" class="hover:text-medical-primary transition-colors">アクセス</a>
+                <a href="#contact" class="bg-medical-primary hover:bg-medical-secondary text-white px-6 py-2 rounded-full transition-all shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i> 24h Web予約
+                </a>
+            </nav>
+            
+            <button class="lg:hidden text-medical-dark text-2xl" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col items-center justify-center gap-8">
+        <a href="#features" class="text-xl font-bold" onclick="toggleMenu()">当院の特徴</a>
+        <a href="#services" class="text-xl font-bold" onclick="toggleMenu()">診療メニュー</a>
+        <a href="#doctor" class="text-xl font-bold" onclick="toggleMenu()">医師紹介</a>
+        <a href="#access" class="text-xl font-bold" onclick="toggleMenu()">アクセス</a>
+        <a href="#contact" class="bg-medical-primary text-white px-8 py-3 rounded-full text-lg font-bold" onclick="toggleMenu()">Web予約</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center pt-16">
+        <div class="absolute inset-0 z-0">
+            <img src="./images/hero.jpg" alt="Smiling Woman with beautiful teeth" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-transparent"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-2xl" data-aos="fade-right">
+                <span class="inline-block bg-medical-primary/10 text-medical-primary px-4 py-1 rounded-full text-sm font-bold mb-6">
+                    渋谷駅徒歩3分 / 土日診療
+                </span>
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-8 text-medical-dark">
+                    痛くない、怖くない。<br>
+                    あなたの笑顔を守る<br>
+                    <span class="text-medical-primary underline decoration-emerald-400 decoration-4 underline-offset-8">最先端</span>の歯科医療。
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed">
+                    最新のデジタル設備による精密な診断と、<br class="hidden md:inline">
+                    痛みを極限まで抑えた治療で、生涯続く健康な歯をサポートします。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="bg-medical-primary hover:bg-medical-secondary text-white px-10 py-4 rounded-full font-bold text-lg transition-all shadow-lg text-center">
+                        24時間Web予約受付中
+                    </a>
+                    <a href="tel:03-1234-5678" class="bg-white border-2 border-medical-primary text-medical-primary px-10 py-4 rounded-full font-bold text-lg transition-all text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> 03-1234-5678
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Info Bar -->
+    <div class="bg-medical-dark text-white py-4 relative z-20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="font-bold flex items-center gap-2">
+                <i class="fa-solid fa-clock text-emerald-400"></i> 本日は 19:30 まで診療しています（最終受付 19:00）
+            </p>
+            <div class="flex gap-4 text-sm font-medium">
+                <span class="flex items-center gap-1"><i class="fa-solid fa-check text-emerald-400"></i> 各種保険対応</span>
+                <span class="flex items-center gap-1"><i class="fa-solid fa-check text-emerald-400"></i> 当日予約可能</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-medical-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-en text-medical-primary font-bold tracking-widest text-sm uppercase mb-2">FEATURES</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-medical-dark">当院の4つの選ばれる理由</h3>
+                <div class="w-16 h-1 bg-medical-primary mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all border-b-4 border-medical-primary" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-medical-light rounded-full flex items-center justify-center text-medical-primary text-3xl mb-6">
+                        <i class="fa-solid fa-syringe"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-medical-dark mb-4">痛みに配慮した治療</h4>
+                    <p class="text-medical-text text-sm leading-relaxed">
+                        電動麻酔器や極細の針、表面麻酔を使用し、治療中の痛みを最小限に抑えます。歯科恐怖症の方もご安心ください。
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all border-b-4 border-medical-primary" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-medical-light rounded-full flex items-center justify-center text-medical-primary text-3xl mb-6">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-medical-dark mb-4">最新の高度な設備</h4>
+                    <p class="text-medical-text text-sm leading-relaxed">
+                        歯科用CTやマイクロスコープを完備。肉眼では見えない細部まで精密に診断し、再発の少ない治療を目指します。
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all border-b-4 border-medical-primary" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-medical-light rounded-full flex items-center justify-center text-medical-primary text-3xl mb-6">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-medical-dark mb-4">完全個室・半個室</h4>
+                    <p class="text-medical-text text-sm leading-relaxed">
+                        プライバシーに配慮し、カウンセリングルームや診療室は個室・半個室設計。リラックスして受診いただけます。
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all border-b-4 border-medical-primary" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-medical-light rounded-full flex items-center justify-center text-medical-primary text-3xl mb-6">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-medical-dark mb-4">土日診療・夜間対応</h4>
+                    <p class="text-medical-text text-sm leading-relaxed">
+                        平日は夜19時半まで、土日も診療を行っております。お忙しい方でも通いやすい環境を整えています。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-en text-medical-primary font-bold tracking-widest text-sm uppercase mb-2">SERVICES</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-medical-dark">幅広いニーズに応える診療メニュー</h3>
+                <div class="w-16 h-1 bg-medical-primary mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="group overflow-hidden rounded-2xl shadow-lg border border-slate-100" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="./images/cleaning.jpg" alt="Tooth Cleaning" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold text-medical-dark mb-4">予防・一般歯科</h4>
+                        <p class="text-medical-text text-sm mb-6">虫歯や歯周病の治療、定期検診・クリーニング。将来を見据えた「残す」治療を重視します。</p>
+                        <a href="#" class="text-medical-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                            詳しく見る <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="group overflow-hidden rounded-2xl shadow-lg border border-slate-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 overflow-hidden">
+                        <img src="./images/ortho.jpg" alt="Orthodontics" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold text-medical-dark mb-4">矯正歯科・インビザライン</h4>
+                        <p class="text-medical-text text-sm mb-6">目立ちにくいマウスピース矯正（インビザライン）対応。美しい歯並びと健康な噛み合わせをサポート。</p>
+                        <a href="#" class="text-medical-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                            詳しく見る <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="group overflow-hidden rounded-2xl shadow-lg border border-slate-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 overflow-hidden">
+                        <img src="./images/white.jpg" alt="Whitening" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold text-medical-dark mb-4">審美歯科・ホワイトニング</h4>
+                        <p class="text-medical-text text-sm mb-6">自然で美しいセラミック治療や、白さを追求するホワイトニング。見た目と機能の両立を実現します。</p>
+                        <a href="#" class="text-medical-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                            詳しく見る <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#services" class="inline-block bg-medical-light text-medical-primary font-bold px-10 py-3 rounded-full hover:bg-medical-primary hover:text-white transition-all">
+                    すべての診療メニューを見る
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Info -->
+    <section id="doctor" class="py-24 bg-medical-light overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative" data-aos="fade-right">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-medical-primary/10 rounded-full"></div>
+                    <img src="./images/doctor.jpg" alt="Doctor" class="rounded-3xl shadow-2xl relative z-10 w-full object-cover">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl z-20" data-aos="zoom-in" data-aos-delay="400">
+                        <p class="text-medical-primary font-bold text-lg">院長：佐藤 健太郎</p>
+                        <p class="text-xs text-slate-500">日本歯周病学会 専門医</p>
+                    </div>
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <h2 class="font-en text-medical-primary font-bold tracking-widest text-sm uppercase mb-2">DOCTOR MESSAGE</h2>
+                    <h3 class="text-3xl font-bold text-medical-dark mb-6">「一生自分の歯で食事ができる」<br>その喜びをすべての人に。</h3>
+                    <p class="text-medical-text leading-relaxed mb-6">
+                        歯科医院に対して「怖い」「痛い」というイメージをお持ちの方は少なくありません。当院では、患者様との対話を最優先し、納得感のある治療を提供することを心掛けています。<br><br>
+                        最新の技術と真心込めたケアで、地域の皆様の笑顔を守るパートナーでありたいと考えています。どんな些細な悩みでもお気軽にご相談ください。
+                    </p>
+                    <div class="space-y-4 text-sm font-medium">
+                        <div class="flex items-start gap-4 border-b border-slate-200 pb-2">
+                            <span class="text-medical-primary">2012年</span>
+                            <span>東京歯科大学 卒業</span>
+                        </div>
+                        <div class="flex items-start gap-4 border-b border-slate-200 pb-2">
+                            <span class="text-medical-primary">2018年</span>
+                            <span>スマートケア歯科クリニック 開院</span>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="text-medical-primary italic font-en">Affiliation</span>
+                            <span>日本歯周病学会、日本口腔インプラント学会 会員</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Time & Access Section -->
+    <section id="access" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Schedule -->
+                <div class="lg:w-1/2" data-aos="fade-up">
+                    <h3 class="text-2xl font-bold text-medical-dark mb-8 flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-medical-primary"></i> 診療時間
+                    </h3>
+                    <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-center text-sm border-collapse">
+                            <thead class="bg-medical-light text-medical-dark font-bold">
+                                <tr>
+                                    <th class="py-4 border-b border-slate-200">診療時間</th>
+                                    <th class="py-4 border-b border-slate-200">月</th>
+                                    <th class="py-4 border-b border-slate-200">火</th>
+                                    <th class="py-4 border-b border-slate-200">水</th>
+                                    <th class="py-4 border-b border-slate-200">木</th>
+                                    <th class="py-4 border-b border-slate-200">金</th>
+                                    <th class="py-4 border-b border-slate-200 text-medical-primary">土</th>
+                                    <th class="py-4 border-b border-slate-200 text-red-500">日</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-100">
+                                    <td class="py-4 font-medium">09:30 - 13:00</td>
+                                    <td class="py-4">●</td>
+                                    <td class="py-4">●</td>
+                                    <td class="py-4">●</td>
+                                    <td class="py-4">/</td>
+                                    <td class="py-4">●</td>
+                                    <td class="py-4 text-medical-primary font-bold">●</td>
+                                    <td class="py-4 text-red-500 font-bold">●</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 font-medium">14:30 - 19:30</td>
+                                    <td class="py-4">●</td>
+                                    <td class="py-4">●</td>
+                                    <td class="py-4">●</td>
+                                    <td class="py-4">/</td>
+                                    <td class="py-4">●</td>
+                                    <td class="py-4 text-medical-primary font-bold">●</td>
+                                    <td class="py-4 text-red-500 font-bold">/</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-4">
+                        ※ 休診日：木曜・祝日、日曜午後は休診<br>
+                        ※ 受付は診療終了時間の30分前までとなります。
+                    </p>
+                </div>
+
+                <!-- Access Map -->
+                <div class="lg:w-1/2" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl font-bold text-medical-dark mb-8 flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-medical-primary"></i> アクセス
+                    </h3>
+                    <div class="h-[300px] bg-slate-100 rounded-xl mb-6 overflow-hidden relative">
+                        <!-- Placeholder for Map -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 p-6 text-center">
+                            <i class="fa-solid fa-map-location-dot text-5xl mb-4"></i>
+                            <p>ここにGoogle Mapsが埋め込まれます。<br>JR山手線「渋谷駅」西口より徒歩3分</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="font-bold text-medical-dark">スマートケア歯科クリニック</p>
+                        <p class="text-sm">〒150-0002 東京都渋谷区渋谷 1-2-3 メディカルビル4F</p>
+                        <p class="text-sm font-bold text-medical-primary">渋谷駅「西口」より徒歩3分 / 提携駐車場あり</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-24 bg-medical-primary relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 L100 0 L100 100 Z" fill="white" />
+            </svg>
+        </div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h3 class="text-3xl md:text-5xl font-bold text-white mb-8">
+                その痛み、放置せず一度ご相談ください。<br>
+                Webから24時間いつでも予約可能です。
+            </h3>
+            <p class="text-medical-light/80 text-lg mb-12 max-w-2xl mx-auto">
+                当院は初診・急患の方も随時受け付けております。<br>
+                お電話またはWeb予約ボタンより、ご希望の日時をお選びください。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#" class="bg-white text-medical-primary hover:bg-emerald-50 text-xl font-bold px-12 py-5 rounded-full shadow-2xl transition-all transform hover:-translate-y-1 w-full sm:w-auto flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i> 24時間 Web予約
+                </a>
+                <a href="tel:03-1234-5678" class="text-white text-2xl font-bold hover:underline w-full sm:w-auto flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i> 03-1234-5678
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-medical-dark text-slate-300 py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <span class="text-medical-primary text-2xl"><i class="fa-solid fa-tooth"></i></span>
+                        <span class="font-bold text-xl text-white">スマートケア歯科</span>
+                    </a>
+                    <p class="text-sm leading-relaxed mb-6">
+                        〒150-0002<br>
+                        東京都渋谷区渋谷 1-2-3<br>
+                        メディカルビル4F
+                    </p>
+                    <div class="flex gap-4 text-xl">
+                        <a href="#" class="hover:text-medical-primary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-medical-primary transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-medical-primary transition-colors"><i class="fa-brands fa-line"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6">診療メニュー</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">一般歯科・予防歯科</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">矯正歯科・マウスピース矯正</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">審美歯科・セラミック治療</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">インプラント</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6">クリニック情報</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#features" class="hover:text-white transition-colors">当院の特徴</a></li>
+                        <li><a href="#doctor" class="hover:text-white transition-colors">医師紹介</a></li>
+                        <li><a href="#access" class="hover:text-white transition-colors">料金案内</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">求人情報</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6">公式LINEで相談</h5>
+                    <p class="text-xs mb-4">お口の悩み、LINEで無料相談受付中。</p>
+                    <img src="https://qr-official.line.me/gs/M_644izqxw_GW.png?download=true" alt="QR Code" class="w-32 bg-white p-2 rounded-lg">
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-xs">
+                <p>&copy; 2026 Smart Care Dental Clinic. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+
+        // Mobile Menu Logic
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+</body>
+</html>
