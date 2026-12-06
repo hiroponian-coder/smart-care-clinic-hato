@@ -362,10 +362,16 @@
                 お電話またはWeb予約ボタンより、ご希望の日時をお選びください。
             </p>
             <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <button type="button" data-demo-notice="demo-notice" aria-controls="demo-notice" class="bg-white text-medical-primary hover:bg-emerald-50 text-xl font-bold px-12 py-5 rounded-full shadow-2xl transition-all transform hover:-translate-y-1 w-full sm:w-auto flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i> 24時間 Web予約
+                </button>
                 <a href="tel:03-0000-0000" class="text-white text-2xl font-bold hover:underline w-full sm:w-auto flex items-center justify-center gap-2">
                     <i class="fa-solid fa-phone"></i> 03-0000-0000
                 </a>
             </div>
+            <p id="demo-notice" role="status" hidden class="mt-8 mx-auto max-w-xl bg-white/15 border border-white/40 text-white rounded-xl px-6 py-4 text-sm leading-relaxed">
+                このサイトはポートフォリオ用のデモです。実際の予約は受け付けていません。
+            </p>
         </div>
     </section>
 
@@ -450,5 +456,15 @@
       #demo-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; height: 28px; display: flex; align-items: center; justify-content: center; background: rgba(15,23,42,.88); color: #e2e8f0; font: 500 11px/1 'Noto Sans JP', sans-serif; letter-spacing: .05em; pointer-events: none; }
     </style>
     <div id="demo-banner" role="note">デモサイト（架空の店舗・企業です）</div>
+
+    <!-- Demo notice: buttons show an in-page note (no real booking/application exists) -->
+    <script>
+        document.querySelectorAll('[data-demo-notice]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var note = document.getElementById(btn.getAttribute('data-demo-notice'));
+                if (note) { note.hidden = false; }
+            });
+        });
+    </script>
 </body>
 </html>
