@@ -102,8 +102,8 @@
                     <a href="#contact" class="bg-medical-primary hover:bg-medical-secondary text-white px-10 py-4 rounded-full font-bold text-lg transition-all shadow-lg text-center">
                         24時間Web予約受付中
                     </a>
-                    <a href="tel:03-1234-5678" class="bg-white border-2 border-medical-primary text-medical-primary px-10 py-4 rounded-full font-bold text-lg transition-all text-center flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-phone"></i> 03-1234-5678
+                    <a href="tel:03-0000-0000" class="bg-white border-2 border-medical-primary text-medical-primary px-10 py-4 rounded-full font-bold text-lg transition-all text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> 03-0000-0000
                     </a>
                 </div>
             </div>
@@ -249,7 +249,7 @@
                     <div class="absolute -top-10 -left-10 w-40 h-40 bg-medical-primary/10 rounded-full"></div>
                     <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=800" alt="Doctor" class="rounded-3xl shadow-2xl relative z-10 w-full object-cover">
                     <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl z-20" data-aos="zoom-in" data-aos-delay="400">
-                        <p class="text-medical-primary font-bold text-lg">院長：佐藤 健太郎</p>
+                        <p class="text-medical-primary font-bold text-lg">院長：（架空の人物）</p>
                         <p class="text-xs text-slate-500">日本歯周病学会 専門医</p>
                     </div>
                 </div>
@@ -374,8 +374,8 @@
                 <a href="#" class="bg-white text-medical-primary hover:bg-emerald-50 text-xl font-bold px-12 py-5 rounded-full shadow-2xl transition-all transform hover:-translate-y-1 w-full sm:w-auto flex items-center justify-center gap-2">
                     <i class="fa-solid fa-calendar-check"></i> 24時間 Web予約
                 </a>
-                <a href="tel:03-1234-5678" class="text-white text-2xl font-bold hover:underline w-full sm:w-auto flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-phone"></i> 03-1234-5678
+                <a href="tel:03-0000-0000" class="text-white text-2xl font-bold hover:underline w-full sm:w-auto flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i> 03-0000-0000
                 </a>
             </div>
         </div>
@@ -422,7 +422,7 @@
                 <div>
                     <h5 class="text-white font-bold mb-6">公式LINEで相談</h5>
                     <p class="text-xs mb-4">お口の悩み、LINEで無料相談受付中。</p>
-                    <img src="https://qr-official.line.me/gs/M_644izqxw_GW.png?download=true" alt="QR Code" class="w-32 bg-white p-2 rounded-lg">
+                    <div class="w-32 h-32 bg-white p-2 rounded-lg flex items-center justify-center text-center text-xs text-slate-500 font-bold border-2 border-dashed border-slate-300" role="img" aria-label="QRコード（デモ）">QR（デモ）<br>ダミー表示</div>
                 </div>
             </div>
             <div class="border-t border-slate-800 pt-8 text-center text-xs">
@@ -461,5 +461,11 @@
             }
         }
     </script>
+    <!-- demo-banner: ポートフォリオ用のデモサイトであることを常に表示する帯 -->
+    <style>
+      body { padding-bottom: 28px; }
+      #demo-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; height: 28px; display: flex; align-items: center; justify-content: center; background: rgba(15,23,42,.88); color: #e2e8f0; font: 500 11px/1 'Noto Sans JP', sans-serif; letter-spacing: .05em; pointer-events: none; }
+    </style>
+    <div id="demo-banner" role="note">デモサイト（架空の店舗・企業です）</div>
 </body>
 </html>
